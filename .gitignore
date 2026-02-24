@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Downloads (user content)
+downloads/
+pixiv-collection/
+*.tar.gz
+
+# Tokens and secrets
+tokens.json
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+*.tmp
