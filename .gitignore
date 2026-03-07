@@ -6,6 +6,10 @@ downloads/
 pixiv-collection/
 *.tar.gz
 
+# Cache (runtime)
+cache/
+src/cache/
+
 # Tokens and secrets
 tokens.json
 .env

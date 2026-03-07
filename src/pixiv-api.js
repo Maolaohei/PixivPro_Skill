@@ -101,6 +101,32 @@ class PixivApiV3 {
       throw new Error(`获取收藏夹失败: ${e.message}`);
     }
   }
+
+  /**
+   * 收藏作品
+   */
+  async addBookmark(illustId, restrict = 'public') {
+    try {
+      // 使用 bookmark_add.php 端点 (ajax API 已废弃)
+      const response = await this.client.post(
+        'https://www.pixiv.net/bookmark_add.php',
+        new URLSearchParams({
+          mode: 'add_illust_bookmark_by_id',
+          illust_id: illustId,
+          restrict: restrict === 'private' ? 1 : 0
+        }).toString(),
+        {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Referer': `https://www.pixiv.net/en/artworks/${illustId}`
+          }
+        }
+      );
+      return response.data;
+    } catch (e) {
+      throw new Error(`收藏失败: ${e.message}`);
+    }
+  }
 }
 
 module.exports = { PixivApiV3 };
